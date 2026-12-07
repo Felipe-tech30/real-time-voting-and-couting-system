@@ -4,7 +4,7 @@ Projeto final de **Estruturas de Dados - 2026.2 IDP**.
 
 - **Aluno:** Felipe Henrique Torrezan de Almeida
 - **Estruturas de dados usadas:** Fila (com prioridade), Pilha e Lista encadeada ordenada
-- **Linguagem:** C (principal) + Python 
+- **Linguagem:** C (principal) + Python + CSS + HTML + JavaScript
 
 ## Sobre a aplicação
 
