@@ -109,7 +109,7 @@ O terminal mostra a **senha do mesário**, necessária para controlar a eleiçã
 SENHA_ADMIN=minhasenha TEMPO_CABINE=60 python web/app.py
 ```
 
-**4. Abra no navegador:** `https://opulent-parakeet-wv7prpw4x7wq25wwx-5000.app.github.dev/`. No Codespaces, use o link da aba **Portas** (porta 5000). Para que outras pessoas acessem pelo celular, mude a visibilidade da porta para **Pública**.
+**4. Abra no navegador:** `http://localhost:5000`. No Codespaces, use o link da aba **Portas** (porta 5000). Para que outras pessoas acessem pelo celular, mude a visibilidade da porta para **Pública**.
 
 ### Páginas da versão web
 
