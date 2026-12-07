@@ -9,9 +9,9 @@ Lista* criar_lista(){
     return li;
 }
 
-static void inserir_ordenado(Lista *li, Elemento *no){ //o inserir_ordenado é utilizado tanto no cadastro do candidato quanto na hora do voto, e em caso de empate deixa quem chegou primeiro á frente.
-    Elemento *ant = NULL;
-    Elemento *atual = li->inicio;
+static void inserir_ordenado(Lista *li, ElementoLista *no){ //o inserir_ordenado é utilizado tanto no cadastro do candidato quanto na hora do voto, e em caso de empate deixa quem chegou primeiro á frente.
+    ElementoLista *ant = NULL;
+    ElementoLista *atual = li->inicio;
     while (atual != NULL && atual->dados.voto >= no->dados.voto){
         ant = atual;
         atual = atual->prox;
@@ -27,13 +27,13 @@ static void inserir_ordenado(Lista *li, Elemento *no){ //o inserir_ordenado é u
 int inserir_candidato(Lista *li, Candidato novo_candidato){
     if (li == NULL) return 0;
 
-    Elemento *aux = li->inicio;
+    ElementoLista *aux = li->inicio;
     while (aux != NULL){
         if (aux->dados.id == novo_candidato.id) return 0;
         aux = aux->prox;
     }
 
-    Elemento *novo = (Elemento*) malloc (sizeof(Elemento));
+    ElementoLista *novo = (ElementoLista*) malloc (sizeof(ElementoLista));
     if (novo == NULL) return 0;
     novo->dados = novo_candidato;
     inserir_ordenado(li, novo);
@@ -44,8 +44,8 @@ int inserir_candidato(Lista *li, Candidato novo_candidato){
 int remover_candidato(Lista *li, int id){
     if (li == NULL) return 0;
 
-    Elemento *ant = NULL;
-    Elemento *atual = li->inicio;
+    ElementoLista *ant = NULL;
+    ElementoLista *atual = li->inicio;
     while(atual != NULL && atual->dados.id != id){
         ant = atual;
         atual = atual->prox;
@@ -63,7 +63,7 @@ int remover_candidato(Lista *li, int id){
 
 int buscar_candidato(Lista *li, int id, Candidato *encontrado){
     if (li == NULL) return 0;
-    Elemento *atual = li->inicio;
+    ElementoLista *atual = li->inicio;
     while (atual != NULL){
         if (atual->dados.id == id){
             if (encontrado != NULL){
@@ -74,13 +74,14 @@ int buscar_candidato(Lista *li, int id, Candidato *encontrado){
         }
         return 0;
     }
+    return 0;
 }
 
 int registrar_voto(Lista *li, int id){
     if (li == NULL) return 0;
 
-    Elemento *ant = NULL;
-    Elemento *atual = li->inicio;
+    ElementoLista *ant = NULL;
+    ElementoLista *atual = li->inicio;
     while (atual != NULL && atual->dados.id != id){
         ant = atual;
         atual = atual->prox;
@@ -110,10 +111,10 @@ int tamanho_lista (Lista *li){
 }
 
 int obter_candidato(Lista *li, int posicao, Candidato *saida){
-    if (li == NULL || saida == NULL || posicao > 0 || posicao >= li->tamanho) return 0;
+    if (li == NULL || saida == NULL || posicao < 0 || posicao >= li->tamanho) return 0;
     
-    Elemento *atual = li->inicio;
-    for (int i =0; i < posicao; i++){
+    ElementoLista *atual = li->inicio;
+    for (int i = 0; i < posicao; i++){
         atual = atual->prox;
     }
     *saida = atual->dados;
@@ -126,7 +127,7 @@ void imprimir_lista(Lista *li){
         return;
     }
     int pos = 1;
-    Elemento *atual = li->inicio;
+    ElementoLista *atual = li->inicio;
     while (atual != NULL){
         printf("%dº [%d] %-20s %d voto(s)\n", pos, atual->dados.id, atual->dados.nome, atual->dados.voto);
         atual = atual->prox;
@@ -136,9 +137,9 @@ void imprimir_lista(Lista *li){
 
 void libera_lista(Lista *li){
     if (li == NULL) return;
-    Elemento *atual = li->inicio;
+    ElementoLista *atual = li->inicio;
     while (atual != NULL){
-        Elemento *aux = atual;
+        ElementoLista *aux = atual;
         atual = atual->prox;
         free(aux);
     }

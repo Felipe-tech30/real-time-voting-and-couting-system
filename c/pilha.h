@@ -6,13 +6,13 @@ typedef struct Urna{
     int voto;
 } Urna;
 
-typedef struct Elemento{
+typedef struct ElementoVoto{
     Urna dados;
-    struct Elemento* prox;
-} Elemento;
+    struct ElementoVoto* prox;
+} ElementoVoto;
 
 typedef struct Pilha{
-    Elemento *topo;
+    ElementoVoto *topo;
     int tamanho;
 } Pilha;
 
@@ -24,4 +24,3 @@ void imprimir_pilha(Pilha *pi);
 void liberar_pilha(Pilha *pi);
 int consultar_topo(Pilha *pi, Urna *voto_topo);
 int obter_voto(Pilha *pi, int posicao, Urna *saida);
-

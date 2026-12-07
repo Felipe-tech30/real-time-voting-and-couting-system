@@ -7,13 +7,13 @@ typedef struct Candidato{
     int voto;
 } Candidato;
 
-typedef struct Elemento{
+typedef struct ElementoLista{
     Candidato dados;
-    struct Elemento *prox;
-} Elemento;
+    struct ElementoLista *prox;
+} ElementoLista;
 
 typedef struct Lista{
-    Elemento *inicio;
+    ElementoLista *inicio;
     int tamanho;
 } Lista;
 

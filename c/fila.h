@@ -11,7 +11,7 @@ typedef struct Eleitores{
 
 typedef struct Elemento{
     Eleitores dados;
-    struct Eleitores *prox;
+    struct Elemento *prox;
 } Elemento;
 
 typedef struct Fila{
@@ -21,10 +21,9 @@ typedef struct Fila{
 } Fila;
 
 Fila* criar_fila();
+int fila_vazia(Fila *fi);
 int enfileirar (Fila *fi, Eleitores novo_eleitor);
 int desenfileirar (Fila *fi, Eleitores *eleitor_atendido);
 void liberar_fila (Fila *fi);
 int verificar_primeiro_voto (Fila *fi, Eleitores *eleitor_atendido);
 void imprimir_fila (Fila *fi);
-
-

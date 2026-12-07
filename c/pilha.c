@@ -14,7 +14,7 @@ Pilha* criar_pilha(){
 int empilhar(Pilha *pi, int voto){
     if (pi == NULL) return 0;
 
-    Elemento *novo = (Elemento*)malloc (sizeof(Elemento));
+    ElementoVoto *novo = (ElementoVoto*)malloc (sizeof(ElementoVoto));
     if (novo == NULL) return 0;
 
     novo->dados.ordem = proxima_ordem++;
@@ -22,23 +22,26 @@ int empilhar(Pilha *pi, int voto){
     novo->prox = pi->topo;
     pi->topo = novo;
     pi->tamanho++;
+    return 1;
 }
 
 int desempilhar (Pilha *pi, Urna *voto_removido){
-    if (pi == NULL) return 0;
+    if (pi == NULL || pi->topo == NULL) return 0;
 
-    Elemento *removido = pi->topo;
+    ElementoVoto *removido = pi->topo;
     if (voto_removido != NULL){
         *voto_removido = removido->dados;
     }
     pi->topo = removido->prox;
     free(removido);
     pi->tamanho--;
+    return 1;
 }
 
 int consultar_topo(Pilha *pi, Urna *voto_topo){
     if (pi == NULL || voto_topo == NULL) return 0;
     *voto_topo = pi->topo->dados;
+    return 1;
 }
 
 int tamanho_pilha(Pilha *pi){
@@ -49,11 +52,12 @@ int tamanho_pilha(Pilha *pi){
 int obter_voto(Pilha *pi, int posicao, Urna *saida){
     if (pi == NULL || saida == NULL || posicao > 0 || posicao < 0 || posicao >= pi->tamanho) return 0;
     
-    Elemento *atual = pi->topo;
+    ElementoVoto *atual = pi->topo;
     for (int i = 0; i < posicao; i++){
         atual = atual->prox;
     }
     *saida = atual->dados;
+    return 1;
 }
 
 void imprimir_pilha (Pilha *pi){
@@ -61,7 +65,7 @@ void imprimir_pilha (Pilha *pi){
         printf("A urna se encontra vazia!\n");
         return;
     }
-    Elemento *atual = pi->topo;
+    ElementoVoto *atual = pi->topo;
     printf("TOPO\n");
     while (atual != NULL){
         printf(" voto #%d -> número %d\n", atual->dados.ordem, atual->dados.voto);
@@ -72,9 +76,9 @@ void imprimir_pilha (Pilha *pi){
 
 void liberar_pilha(Pilha *pi){
     if (pi == NULL) return;
-    Elemento *atual = pi->topo;
+    ElementoVoto *atual = pi->topo;
     while (atual != NULL){
-        Elemento *aux = atual;
+        ElementoVoto *aux = atual;
         atual = atual->prox;
         free(aux);
     }

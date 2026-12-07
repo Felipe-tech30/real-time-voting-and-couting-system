@@ -10,6 +10,10 @@ Fila* criar_fila(){
     return fi;
 }
 
+int fila_vazia(Fila *fi){
+    return (fi == NULL || fi->inicio == NULL);
+}
+
 int enfileirar(Fila *fi, Eleitores novo_eleitor){
     if (fi == NULL) return 0;
 
@@ -21,7 +25,7 @@ int enfileirar(Fila *fi, Eleitores novo_eleitor){
 
     if (fi->fim == NULL){ //fila vazia
         fi->inicio = novo;
-
+        fi->fim = novo;
     }else if (novo_eleitor.idade < IDADE_PRIORIDADE){ //eleitor não prioritário
         fi->fim->prox = novo;
         fi->fim = novo;
@@ -34,11 +38,18 @@ int enfileirar(Fila *fi, Eleitores novo_eleitor){
             atual = atual->prox;
         }
         if (anterior == NULL){
-            novo->prox;
+            novo->prox = fi->inicio;
+            fi->inicio = novo;
+        }else{
+            novo->prox = anterior->prox;
+            anterior->prox = novo;
+        }
+        if (novo->prox == NULL){
+            fi->fim = novo;
         }
     }
-    fi->fim = novo;
     fi->tamanho++;
+    return 1;
 }
 
 int desenfileirar (Fila *fi, Eleitores *eleitor_atendido){
@@ -50,7 +61,7 @@ int desenfileirar (Fila *fi, Eleitores *eleitor_atendido){
     }
     fi->inicio = removido->prox;
     if(fi->inicio == NULL){
-        fi->fim == NULL;
+        fi->fim = NULL;
     }
     free(removido);
     fi->tamanho--;
@@ -60,7 +71,7 @@ int desenfileirar (Fila *fi, Eleitores *eleitor_atendido){
 void imprimir_fila(Fila *fi){
     if(fi == NULL){
         printf("Nenhum candidato votou ainda!\n");
-        return 0;
+        return;
     }
     Elemento *atual = fi->inicio;
     while (atual != NULL){
@@ -75,7 +86,7 @@ void imprimir_fila(Fila *fi){
 }
 
 void liberar_fila (Fila *fi){
-    if (fi == NULL) return 0;
+    if (fi == NULL) return;
     Elemento *atual = fi->inicio;
     while (atual != NULL){
         Elemento *aux = atual;
