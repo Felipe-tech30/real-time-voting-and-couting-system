@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidatura</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="cartao">
+        <a class="voltar" href="{{ url_for('pagina_inicial') }}">&larr; Início</a>
+        <h1>Candidatura</h1>
+        <p class="subtitulo">Escolha um número e informe seu nome. O número 0 é reservado para voto em branco.</p>
+
+        <form id="form-candidato">
+            <label for="numero">Número</label>
+            <input id="numero" type="number" min="1" max="99999" required>
+
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" maxlength="49" required>
+
+            <button class="botao" type="submit">Me candidatar</button>
+        </form>
+
+        <p id="mensagem" class="mensagem"></p>
+
+        <h2>Candidatos inscritos</h2>
+        <ul id="lista-candidatos" class="lista"></ul>
+    </main>
+
+    <script src="{{ url_for('static', filename='comum.js') }}"></script>
+    <script src="{{ url_for('static', filename='candidatar.js') }}"></script>
+</body>
+</html>

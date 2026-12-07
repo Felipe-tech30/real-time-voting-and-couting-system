@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votação em Tempo Real</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="cartao">
+        <h1>Votação em Tempo Real</h1>
+        <p class="subtitulo">Fase atual: <strong id="fase">carregando...</strong></p>
+
+        <nav class="menu">
+            <a class="botao" href="{{ url_for('pagina_candidatar') }}">Quero me candidatar</a>
+            <a class="botao" href="{{ url_for('pagina_urna') }}">Quero votar</a>
+            <a class="botao secundario" href="{{ url_for('pagina_placar') }}">Ver placar ao vivo</a>
+        </nav>
+    </main>
+
+    <script src="{{ url_for('static', filename='comum.js') }}"></script>
+    <script>
+        // Mostra a fase atual e atualiza a cada 2 segundos
+        async function atualizarFase() {
+            const estado = await buscarEstado();
+            if (estado) document.getElementById("fase").textContent = NOMES_FASE[estado.fase];
+        }
+        atualizarFase();
+        setInterval(atualizarFase, 2000);
+    </script>
+</body>
+</html>

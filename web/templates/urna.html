@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="cartao">
+        <a class="voltar" href="{{ url_for('pagina_inicial') }}">&larr; Início</a>
+        <h1>Votar</h1>
+
+        <!-- Tela 1: entrar na fila -->
+        <section id="tela-entrada">
+            <p class="subtitulo">Informe seu nome e idade para entrar na fila. Eleitores com 80 anos ou mais têm prioridade.</p>
+            <form id="form-eleitor">
+                <label for="nome">Nome</label>
+                <input id="nome" type="text" maxlength="49" required>
+
+                <label for="idade">Idade</label>
+                <input id="idade" type="number" min="16" max="130" required>
+
+                <button class="botao" type="submit">Entrar na fila</button>
+            </form>
+        </section>
+
+        <!-- Tela 2: esperando na fila -->
+        <section id="tela-fila" class="escondido">
+            <p class="subtitulo">Olá, <strong id="meu-nome"></strong>! Sua senha é <strong id="minha-senha"></strong>.</p>
+            <p class="destaque" id="minha-posicao"></p>
+            <p class="dica" id="aviso-fase"></p>
+            <p class="dica">Deixe esta página aberta. Quando chegar a sua vez, a urna aparece aqui.</p>
+        </section>
+
+        <!-- Tela 3: a urna (só aparece para quem está na cabine) -->
+        <section id="tela-urna" class="escondido">
+            <div class="cronometro" id="cronometro">
+                <span>Tempo para votar: <strong id="tempo-restante">--:--</strong></span>
+                <div class="barra"><div id="barra-tempo"></div></div>
+            </div>
+            <div class="visor">
+                <p class="visor-titulo">SEU VOTO PARA</p>
+                <p class="visor-numero" id="visor-numero">_</p>
+                <p class="visor-nome" id="visor-nome">Digite o número do candidato</p>
+            </div>
+
+            <div class="teclado" id="teclado">
+                <button type="button" data-digito="1">1</button>
+                <button type="button" data-digito="2">2</button>
+                <button type="button" data-digito="3">3</button>
+                <button type="button" data-digito="4">4</button>
+                <button type="button" data-digito="5">5</button>
+                <button type="button" data-digito="6">6</button>
+                <button type="button" data-digito="7">7</button>
+                <button type="button" data-digito="8">8</button>
+                <button type="button" data-digito="9">9</button>
+                <button type="button" data-digito="0" class="zero">0</button>
+            </div>
+
+            <div class="acoes">
+                <button type="button" id="btn-branco" class="tecla-branco">BRANCO</button>
+                <button type="button" id="btn-corrige" class="tecla-corrige">CORRIGE</button>
+                <button type="button" id="btn-confirma" class="tecla-confirma">CONFIRMA</button>
+            </div>
+        </section>
+
+        <!-- Tela 4: fim -->
+        <section id="tela-fim" class="escondido">
+            <p class="fim">FIM</p>
+            <p class="subtitulo centro">Seu voto foi registrado na urna. Obrigado!</p>
+        </section>
+
+        <p id="mensagem" class="mensagem"></p>
+
+        <div id="area-fila">
+            <h2>Fila de eleitores</h2>
+            <p class="dica" id="info-cabine"></p>
+            <ol id="lista-fila" class="lista"></ol>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='comum.js') }}"></script>
+    <script src="{{ url_for('static', filename='urna.js') }}"></script>
+</body>
+</html>

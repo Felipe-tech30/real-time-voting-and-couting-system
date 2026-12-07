@@ -24,6 +24,7 @@ int chegar_eleitor(const char *nome, int idade);
 int chamar_proximo(Eleitores *eleitor_chamado);
 int votar(int voto);
 int cabine_ocupada();
+int liberar_cabine();
 
 /*-----APURAÇÃO-----*/
 int apurar_proximo(Urna *voto_apurado);

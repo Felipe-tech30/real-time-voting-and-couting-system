@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesário</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="cartao">
+        <a class="voltar" href="{{ url_for('pagina_inicial') }}">&larr; Início</a>
+        <h1>Painel do mesário</h1>
+        <p class="subtitulo">Fase atual: <strong id="fase">carregando...</strong></p>
+
+        <label for="senha">Senha do mesário</label>
+        <input id="senha" type="password" autocomplete="off">
+        <p class="dica">A senha aparece no terminal quando o servidor é iniciado.</p>
+
+        <button class="botao" id="btn-votacao" type="button">Encerrar inscrições e abrir a votação</button>
+        <button class="botao perigo" id="btn-apuracao" type="button">Encerrar a votação</button>
+
+        <section id="area-apuracao" class="escondido">
+            <h2>Apuração</h2>
+            <p class="dica">Os votos saem da urna do último para o primeiro (pilha).</p>
+            <button class="botao" id="btn-apurar-um" type="button">Apurar próximo voto</button>
+            <button class="botao" id="btn-apurar-auto" type="button">Apurar automaticamente (1 voto a cada 1,5 s)</button>
+            <button class="botao secundario" id="btn-apurar-tudo" type="button">Apurar tudo de uma vez</button>
+            <p class="destaque" id="ultimo-voto"></p>
+        </section>
+
+        <p id="mensagem" class="mensagem"></p>
+
+        <section id="area-cabine" class="escondido">
+            <h2>Cabine</h2>
+            <p class="dica" id="info-cabine">Cabine livre.</p>
+            <button class="botao secundario" id="btn-liberar" type="button">Tirar eleitor da cabine</button>
+        </section>
+
+        <h2>Situação</h2>
+        <ul class="lista" id="situacao"></ul>
+        <p class="dica">Placar para o projetor: <a href="{{ url_for('pagina_placar') }}" target="_blank">abrir /placar</a></p>
+
+        <h2>Nova eleição</h2>
+        <p class="dica">Apaga candidatos, fila e votos e volta para as inscrições.</p>
+        <button class="botao perigo" id="btn-reiniciar" type="button">Reiniciar eleição</button>
+    </main>
+
+    <script src="{{ url_for('static', filename='comum.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

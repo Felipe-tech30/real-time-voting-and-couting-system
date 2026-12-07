@@ -86,6 +86,12 @@ int cabine_ocupada() {
     return cabine;
 }
 
+int liberar_cabine(){
+    if (!cabine) return 0;
+    cabine = 0;
+    return 1;
+}
+
 /*-----APURAÇÃO-----*/
 
 int apurar_proximo(Urna *voto_apurado){

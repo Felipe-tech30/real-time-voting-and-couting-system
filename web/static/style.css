@@ -1,0 +1,219 @@
+qual /* style.css — visual compartilhado por todas as páginas */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f1f4f9;
+    color: #1d2433;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.cartao {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+}
+
+h1 { margin: 0 0 8px; font-size: 1.6rem; }
+h2 { margin: 28px 0 8px; font-size: 1.1rem; }
+
+.subtitulo { color: #4a5468; margin: 0 0 16px; }
+.dica { color: #6b7385; font-size: 0.9rem; }
+.destaque { font-size: 1.4rem; font-weight: 700; color: #1f5fbf; }
+
+.voltar { color: #1f5fbf; text-decoration: none; font-size: 0.9rem; }
+
+.menu { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #c8cfdb;
+    border-radius: 8px;
+}
+
+.botao {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: #1f5fbf;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.botao:hover { background: #184c99; }
+.botao:disabled, input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.mensagem { min-height: 1.2em; margin: 12px 0 0; font-weight: 600; }
+.mensagem.sucesso { color: #1c7c3c; }
+.mensagem.erro { color: #b3261e; }
+
+.lista { padding-left: 20px; margin: 0; }
+.lista li { padding: 6px 0; border-bottom: 1px solid #eef1f6; }
+.lista li.eu { font-weight: 700; color: #1f5fbf; }
+.lista li.vazio { list-style: none; color: #8a92a3; margin-left: -20px; }
+
+.escondido { display: none; }
+
+/* ── Urna (etapa 3) ─────────────────────────────────────────────────────── */
+.visor {
+    background: #e9eef5;
+    border: 2px solid #c8cfdb;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.visor-titulo { margin: 0; font-size: 0.85rem; letter-spacing: 1px; color: #4a5468; }
+.visor-numero { margin: 8px 0; font-size: 2.4rem; font-weight: 700; letter-spacing: 6px; min-height: 1.2em; }
+.visor-nome { margin: 0; font-weight: 600; color: #4a5468; min-height: 1.3em; }
+.visor-nome.valido { color: #1c7c3c; font-size: 1.2rem; }
+.visor-nome.nulo { color: #b3261e; }
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #2b2f36;
+    padding: 14px;
+    border-radius: 10px;
+}
+.teclado button {
+    padding: 16px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    background: #1d2026;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.teclado button:active { background: #000; }
+.teclado .zero { grid-column: 2; }
+
+.acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.acoes button {
+    padding: 14px 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.tecla-branco { background: #fff; border: 1px solid #c8cfdb !important; color: #1d2433; }
+.tecla-corrige { background: #e8822e; color: #1d2433; }
+.tecla-confirma { background: #2e9e50; color: #fff; }
+
+.fim { font-size: 4rem; font-weight: 800; text-align: center; margin: 24px 0 8px; color: #1d2433; }
+.centro { text-align: center; }
+.botao.perigo { background: #b3261e; }
+.botao.perigo:hover { background: #8f1e18; }
+
+/* ── Placar e apuração (etapa 4) ────────────────────────────────────────── */
+.botao.secundario { background: #5b6578; }
+.botao.secundario:hover { background: #474f5e; }
+
+.pagina-placar { padding: 24px; }
+.painel { width: 100%; max-width: 1200px; }
+.painel-topo { text-align: center; margin-bottom: 16px; }
+.painel-topo h1 { font-size: 2rem; }
+
+.colunas {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr;
+    gap: 16px;
+}
+@media (max-width: 900px) { .colunas { grid-template-columns: 1fr; } }
+
+.bloco {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.bloco h2:first-child { margin-top: 0; }
+
+.placar { list-style: none; padding: 0; margin: 0; }
+.placar li { padding: 10px 0; border-bottom: 1px solid #eef1f6; }
+.placar li.lider .placar-linha span { font-weight: 800; }
+.placar li.lider .placar-linha span::before { content: "🏆 "; }
+.placar-linha { display: flex; justify-content: space-between; gap: 8px; font-size: 1.1rem; }
+.barra { height: 10px; background: #e9eef5; border-radius: 5px; margin-top: 6px; overflow: hidden; }
+.barra div { height: 100%; background: #1f5fbf; transition: width 0.6s ease; }
+.placar li.lider .barra div { background: #2e9e50; }
+
+.pilha { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.bloco-voto {
+    padding: 8px 12px;
+    background: #e9eef5;
+    border: 1px solid #c8cfdb;
+    border-radius: 6px;
+    font-family: ui-monospace, Consolas, monospace;
+}
+.bloco-voto.topo { background: #fff4d6; border-color: #e8b62e; font-weight: 700; }
+.bloco-voto.resto { background: none; border-style: dashed; color: #6b7385; }
+
+.lista li.recente { font-weight: 700; background: #fff4d6; padding-left: 6px; }
+.lista li.branco { color: #4a5468; }
+.lista li.nulo { color: #b3261e; }
+
+.cabine { font-size: 1.1rem; font-weight: 600; }
+
+.resultado {
+    background: #2e9e50;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+/* ── Etapa 5: cronômetro da cabine e ajustes para celular ──────────────── */
+.cronometro {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #eef4ff;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+.cronometro .barra div { background: #1f5fbf; transition: width 1s linear; }
+.cronometro.acabando { background: #fdecea; color: #b3261e; }
+.cronometro.acabando .barra div { background: #b3261e; }
+
+/* evita o zoom de "toque duplo" nos botões do celular */
+button, .botao { touch-action: manipulation; }
+
+@media (max-width: 520px) {
+    body { padding: 12px 10px; }
+    .cartao { padding: 18px 16px; }
+    h1 { font-size: 1.4rem; }
+    .teclado { gap: 8px; padding: 10px; }
+    .teclado button { padding: 18px 0; }       /* teclas maiores para o dedo */
+    .acoes button { padding: 16px 0; font-size: 0.8rem; }
+    .visor-numero { font-size: 2rem; }
+
+    .pagina-placar { padding: 12px 10px; }
+    .painel-topo h1 { font-size: 1.5rem; }
+    .resultado { font-size: 1.2rem; padding: 14px; }
+    .placar-linha { font-size: 1rem; }
+}
