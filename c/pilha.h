@@ -17,6 +17,7 @@ typedef struct Pilha{
 } Pilha;
 
 Pilha* criar_pilha();
+int pilha_vazia(Pilha *pi);
 int empilhar(Pilha *pi, int voto);
 int desempilhar(Pilha *pi, Urna *voto_removido);
 int tamanho_pilha(Pilha *pi);

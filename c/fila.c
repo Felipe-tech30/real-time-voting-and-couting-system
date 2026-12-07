@@ -97,7 +97,7 @@ void liberar_fila (Fila *fi){
 }
 
 int verificar_primeiro_voto (Fila *fi, Eleitores *eleitor_atendido){
-    if(fi == NULL || eleitor_atendido == NULL) return 0;
+    if(fila_vazia(fi) || eleitor_atendido == NULL) return 0;
     *eleitor_atendido = fi->inicio->dados;
     return 1;
 }

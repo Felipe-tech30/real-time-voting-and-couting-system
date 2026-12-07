@@ -18,6 +18,7 @@ typedef struct Lista{
 } Lista;
 
 Lista* criar_lista();
+int lista_vazia(Lista *li);
 void libera_lista(Lista *li);
 int inserir_candidato(Lista *li, Candidato novo_candidato);
 int remover_candidato(Lista *li, int id);

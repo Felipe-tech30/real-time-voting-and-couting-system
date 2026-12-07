@@ -11,6 +11,10 @@ Pilha* criar_pilha(){
     return pi;
 }
 
+int pilha_vazia(Pilha *pi){
+    return (pi == NULL || pi->topo == NULL);
+}
+
 int empilhar(Pilha *pi, int voto){
     if (pi == NULL) return 0;
 
@@ -39,7 +43,7 @@ int desempilhar (Pilha *pi, Urna *voto_removido){
 }
 
 int consultar_topo(Pilha *pi, Urna *voto_topo){
-    if (pi == NULL || voto_topo == NULL) return 0;
+    if (pilha_vazia(pi) || voto_topo == NULL) return 0;
     *voto_topo = pi->topo->dados;
     return 1;
 }
@@ -50,7 +54,7 @@ int tamanho_pilha(Pilha *pi){
 }
 
 int obter_voto(Pilha *pi, int posicao, Urna *saida){
-    if (pi == NULL || saida == NULL || posicao > 0 || posicao < 0 || posicao >= pi->tamanho) return 0;
+    if (pi == NULL || saida == NULL || posicao < 0 || posicao >= pi->tamanho) return 0;
     
     ElementoVoto *atual = pi->topo;
     for (int i = 0; i < posicao; i++){

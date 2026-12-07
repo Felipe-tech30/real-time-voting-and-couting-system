@@ -9,6 +9,10 @@ Lista* criar_lista(){
     return li;
 }
 
+int lista_vazia(Lista *li){
+    return (li == NULL || li->inicio == NULL);
+}
+
 static void inserir_ordenado(Lista *li, ElementoLista *no){ //o inserir_ordenado é utilizado tanto no cadastro do candidato quanto na hora do voto, e em caso de empate deixa quem chegou primeiro á frente.
     ElementoLista *ant = NULL;
     ElementoLista *atual = li->inicio;
@@ -68,11 +72,10 @@ int buscar_candidato(Lista *li, int id, Candidato *encontrado){
         if (atual->dados.id == id){
             if (encontrado != NULL){
                 *encontrado = atual->dados;
-                return 1;
             }
-            atual = atual->prox;
+            return 1;
         }
-        return 0;
+        atual = atual->prox;
     }
     return 0;
 }
@@ -100,7 +103,7 @@ int registrar_voto(Lista *li, int id){
 }
 
 int consultar_primeiro(Lista *li, Candidato *primeiro){
-    if (li == NULL || primeiro == NULL) return 0;
+    if (lista_vazia(li) || primeiro == NULL) return 0;
     *primeiro = li->inicio->dados;
     return 1;
 }
